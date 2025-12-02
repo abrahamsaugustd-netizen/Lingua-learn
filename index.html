@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaLearn - Master Languages Easily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary-color: #8b5cf6;
+    --accent-color: #ec4899;
+    --bg-color: #0f172a;
+    --bg-light: #1e293b;
+    --bg-card: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --border-color: #475569;
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #1a1f3a 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: 2px solid var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-outline.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Language Selector */
+.language-selector {
+    margin-top: 3rem;
+}
+
+.selector-label {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.language-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.language-card {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.language-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.language-card.selected {
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.flag {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.lang-name {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Sections */
+section {
+    padding: 60px 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-primary);
+}
+
+/* Courses Section */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.course-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.course-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.course-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.course-description {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.course-progress {
+    margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-light);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Practice Section */
+.practice-section {
+    background: rgba(30, 41, 59, 0.5);
+}
+
+.practice-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.tab-btn:hover {
+    background: var(--bg-light);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.practice-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.practice-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.practice-question {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.question-text {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.word-display {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 1rem 0;
+}
+
+.word-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.answer-input {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-field {
+    flex: 1;
+    padding: 12px 20px;
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.feedback {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 500;
+    display: none;
+}
+
+.feedback.correct {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+    display: block;
+}
+
+.feedback.incorrect {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    display: block;
+}
+
+/* Quiz */
+.quiz-progress {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+.quiz-question {
+    margin-bottom: 2rem;
+}
+
+#quiz-question-text {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 1rem;
+}
+
+.option-btn {
+    padding: 15px 20px;
+    background: var(--bg-light);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+    font-family: inherit;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-card);
+}
+
+.option-btn.selected {
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.option-btn.correct-answer {
+    border-color: var(--success-color);
+    background: rgba(16, 185, 129, 0.2);
+}
+
+.option-btn.wrong-answer {
+    border-color: var(--error-color);
+    background: rgba(239, 68, 68, 0.2);
+    opacity: 0.6;
+}
+
+/* Flashcards */
+.flashcard-container {
+    perspective: 1000px;
+    margin-bottom: 2rem;
+    height: 300px;
+}
+
+.flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border-color);
+    background: var(--bg-light);
+}
+
+.flashcard-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.flashcard-word {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.flashcard-hint {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.flashcard-translation {
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+}
+
+.flashcard-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Progress Section */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-color);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.achievements-section {
+    margin-top: 3rem;
+}
+
+.subsection-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.achievement-badge {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    opacity: 0.5;
+}
+
+.achievement-badge.earned {
+    opacity: 1;
+    border-color: var(--primary-color);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.achievement-badge:hover {
+    transform: translateY(-3px);
+}
+
+.badge-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.badge-name {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    background: var(--bg-light);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .language-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .answer-input {
+        flex-direction: column;
+    }
+
+    .flashcard-controls {
+        flex-wrap: wrap;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌍</span>
+                <span class="logo-text">LinguaLearn</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#practice" class="nav-link">Practice</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+            </ul>
+            <div class="user-profile">
+                <span class="user-name">Student</span>
+                <div class="user-avatar">👤</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Learn Languages the Fun Way</h1>
+            <p class="hero-subtitle">Master new languages with interactive lessons, vocabulary practice, and engaging quizzes</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('courses')">Start Learning</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('practice')">Try Practice</button>
+            </div>
+            <div class="language-selector">
+                <p class="selector-label">Choose a language to learn:</p>
+                <div class="language-cards">
+                    <div class="language-card" data-lang="spanish">
+                        <span class="flag">🇪🇸</span>
+                        <span class="lang-name">Spanish</span>
+                    </div>
+                    <div class="language-card" data-lang="french">
+                        <span class="flag">🇫🇷</span>
+                        <span class="lang-name">French</span>
+                    </div>
+                    <div class="language-card" data-lang="german">
+                        <span class="flag">🇩🇪</span>
+                        <span class="lang-name">German</span>
+                    </div>
+                    <div class="language-card" data-lang="italian">
+                        <span class="flag">🇮🇹</span>
+                        <span class="lang-name">Italian</span>
+                    </div>
+                    <div class="language-card" data-lang="japanese">
+                        <span class="flag">🇯🇵</span>
+                        <span class="lang-name">Japanese</span>
+                    </div>
+                    <div class="language-card" data-lang="chinese">
+                        <span class="flag">🇨🇳</span>
+                        <span class="lang-name">Chinese</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Your Learning Path</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon">📚</div>
+                    <h3 class="course-title">Beginner Level</h3>
+                    <p class="course-description">Start your journey with basic vocabulary and grammar</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                        <span class="progress-text">30% Complete</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="startLesson('beginner')">Continue Learning</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">📖</div>
+                    <h3 class="course-title">Intermediate Level</h3>
+                    <p class="course-description">Build on your foundation with more complex structures</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0% Complete</span>
+                    </div>
+                    <button class="btn btn-outline" onclick="startLesson('intermediate')">Start Course</button>
+                </div>
+                <div class="course-card">
+                    <div class="course-icon">🎓</div>
+                    <h3 class="course-title">Advanced Level</h3>
+                    <p class="course-description">Master fluency with advanced topics and conversations</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">Locked</span>
+                    </div>
+                    <button class="btn btn-outline disabled">Unlock Later</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="practice-section">
+        <div class="container">
+            <h2 class="section-title">Practice & Exercises</h2>
+            <div class="practice-tabs">
+                <button class="tab-btn active" onclick="switchTab('vocabulary')">Vocabulary</button>
+                <button class="tab-btn" onclick="switchTab('quiz')">Quiz</button>
+                <button class="tab-btn" onclick="switchTab('flashcards')">Flashcards</button>
+            </div>
+
+            <!-- Vocabulary Practice -->
+            <div id="vocabulary-tab" class="tab-content active">
+                <div class="practice-card">
+                    <h3>Word Translation Practice</h3>
+                    <div class="practice-question">
+                        <p class="question-text">Translate this word:</p>
+                        <div class="word-display" id="word-display">Hola</div>
+                        <p class="word-hint">(Spanish)</p>
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" id="translation-input" placeholder="Enter translation..." class="input-field">
+                        <button class="btn btn-primary" onclick="checkTranslation()">Check Answer</button>
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                    <button class="btn btn-secondary" onclick="nextWord()">Next Word</button>
+                </div>
+            </div>
+
+            <!-- Quiz Practice -->
+            <div id="quiz-tab" class="tab-content">
+                <div class="practice-card">
+                    <h3>Multiple Choice Quiz</h3>
+                    <div class="quiz-progress">
+                        <span>Question <span id="question-number">1</span> of 5</span>
+                    </div>
+                    <div class="quiz-question">
+                        <p id="quiz-question-text">What does 'Bonjour' mean?</p>
+                        <div class="quiz-options" id="quiz-options">
+                            <button class="option-btn" onclick="selectOption(this, 'correct')">Good morning</button>
+                            <button class="option-btn" onclick="selectOption(this, 'wrong')">Goodbye</button>
+                            <button class="option-btn" onclick="selectOption(this, 'wrong')">Thank you</button>
+                            <button class="option-btn" onclick="selectOption(this, 'wrong')">Please</button>
+                        </div>
+                    </div>
+                    <div id="quiz-feedback" class="feedback"></div>
+                    <button class="btn btn-primary" id="next-quiz-btn" onclick="nextQuizQuestion()" style="display: none;">Next Question</button>
+                </div>
+            </div>
+
+            <!-- Flashcards -->
+            <div id="flashcards-tab" class="tab-content">
+                <div class="practice-card">
+                    <h3>Flashcard Practice</h3>
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard" onclick="flipCard()">
+                            <div class="flashcard-front">
+                                <p class="flashcard-word">Guten Tag</p>
+                                <p class="flashcard-hint">(German)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p class="flashcard-translation">Good day / Hello</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="btn btn-secondary" onclick="previousCard()">← Previous</button>
+                        <button class="btn btn-primary" onclick="flipCard()">Flip Card</button>
+                        <button class="btn btn-secondary" onclick="nextCard()">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="progress-section">
+        <div class="container">
+            <h2 class="section-title">Your Progress</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="streak-days">7</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" id="words-learned">142</div>
+                    <div class="stat-label">Words Learned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="total-xp">2,450</div>
+                    <div class="stat-label">Total XP</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="lessons-completed">12</div>
+                    <div class="stat-label">Lessons Completed</div>
+                </div>
+            </div>
+            <div class="achievements-section">
+                <h3 class="subsection-title">Achievements</h3>
+                <div class="achievements-grid">
+                    <div class="achievement-badge earned">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-name">First Steps</span>
+                    </div>
+                    <div class="achievement-badge earned">
+                        <span class="badge-icon">📚</span>
+                        <span class="badge-name">Bookworm</span>
+                    </div>
+                    <div class="achievement-badge earned">
+                        <span class="badge-icon">🔥</span>
+                        <span class="badge-name">Week Warrior</span>
+                    </div>
+                    <div class="achievement-badge">
+                        <span class="badge-icon">🌟</span>
+                        <span class="badge-name">Vocabulary Master</span>
+                    </div>
+                    <div class="achievement-badge">
+                        <span class="badge-icon">💯</span>
+                        <span class="badge-name">Perfect Score</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 LinguaLearn. Start your language learning journey today!</p>
+        </div>
+    </footer>
+    <script>
+// Navigation smooth scroll
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+// Active nav link update
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+});
+
+// Language selection
+document.querySelectorAll('.language-card').forEach(card => {
+    card.addEventListener('click', function() {
+        document.querySelectorAll('.language-card').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+        const selectedLang = this.getAttribute('data-lang');
+        console.log('Selected language:', selectedLang);
+        // Update content based on selected language
+        updateContentForLanguage(selectedLang);
+    });
+});
+
+function updateContentForLanguage(lang) {
+    // This would update all content based on selected language
+    console.log('Updating content for:', lang);
+}
+
+// Tab switching
+function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Show selected tab
+    const targetTab = document.getElementById(`${tabName}-tab`);
+    if (targetTab) {
+        targetTab.classList.add('active');
+    }
+}
+
+// Vocabulary Practice
+const vocabularyWords = [
+    { word: 'Hola', language: 'Spanish', translation: 'Hello' },
+    { word: 'Bonjour', language: 'French', translation: 'Good morning' },
+    { word: 'Guten Tag', language: 'German', translation: 'Good day' },
+    { word: 'Ciao', language: 'Italian', translation: 'Hello/Goodbye' },
+    { word: 'Konnichiwa', language: 'Japanese', translation: 'Hello' },
+    { word: 'Ni hao', language: 'Chinese', translation: 'Hello' },
+    { word: 'Gracias', language: 'Spanish', translation: 'Thank you' },
+    { word: 'Merci', language: 'French', translation: 'Thank you' },
+    { word: 'Danke', language: 'German', translation: 'Thank you' },
+    { word: 'Per favore', language: 'Italian', translation: 'Please' }
+];
+
+let currentWordIndex = 0;
+
+function loadWord() {
+    const word = vocabularyWords[currentWordIndex];
+    document.getElementById('word-display').textContent = word.word;
+    document.querySelector('.word-hint').textContent = `(${word.language})`;
+    document.getElementById('translation-input').value = '';
+    document.getElementById('feedback').classList.remove('correct', 'incorrect');
+}
+
+function checkTranslation() {
+    const input = document.getElementById('translation-input').value.trim().toLowerCase();
+    const correctAnswer = vocabularyWords[currentWordIndex].translation.toLowerCase();
+    const feedback = document.getElementById('feedback');
+
+    if (input === correctAnswer) {
+        feedback.textContent = '✓ Correct! Well done!';
+        feedback.className = 'feedback correct';
+    } else {
+        feedback.textContent = `✗ Incorrect. The correct answer is: ${vocabularyWords[currentWordIndex].translation}`;
+        feedback.className = 'feedback incorrect';
+    }
+}
+
+function nextWord() {
+    currentWordIndex = (currentWordIndex + 1) % vocabularyWords.length;
+    loadWord();
+}
+
+// Quiz Practice
+const quizQuestions = [
+    {
+        question: "What does 'Bonjour' mean?",
+        options: ['Good morning', 'Goodbye', 'Thank you', 'Please'],
+        correct: 0
+    },
+    {
+        question: "What does 'Gracias' mean?",
+        options: ['Hello', 'Thank you', 'Please', 'Goodbye'],
+        correct: 1
+    },
+    {
+        question: "What does 'Guten Tag' mean?",
+        options: ['Good night', 'Good day', 'Goodbye', 'Thank you'],
+        correct: 1
+    },
+    {
+        question: "What does 'Ciao' mean?",
+        options: ['Hello', 'Hello/Goodbye', 'Thank you', 'Please'],
+        correct: 1
+    },
+    {
+        question: "What does 'Merci' mean?",
+        options: ['Hello', 'Please', 'Thank you', 'Goodbye'],
+        correct: 2
+    }
+];
+
+let currentQuestionIndex = 0;
+let quizScore = 0;
+let answerSelected = false;
+
+function loadQuizQuestion() {
+    const question = quizQuestions[currentQuestionIndex];
+    document.getElementById('quiz-question-text').textContent = question.question;
+    document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+    
+    const optionsContainer = document.getElementById('quiz-options');
+    optionsContainer.innerHTML = '';
+    
+    question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-btn';
+        button.textContent = option;
+        button.onclick = () => selectOption(button, index === question.correct ? 'correct' : 'wrong');
+        optionsContainer.appendChild(button);
+    });
+    
+    document.getElementById('quiz-feedback').classList.remove('correct', 'incorrect');
+    document.getElementById('next-quiz-btn').style.display = 'none';
+    answerSelected = false;
+}
+
+function selectOption(button, result) {
+    if (answerSelected) return;
+    
+    answerSelected = true;
+    const options = document.querySelectorAll('.option-btn');
+    const question = quizQuestions[currentQuestionIndex];
+    const feedback = document.getElementById('quiz-feedback');
+    
+    options.forEach((opt, index) => {
+        opt.disabled = true;
+        if (index === question.correct) {
+            opt.classList.add('correct-answer');
+        } else if (opt === button && result === 'wrong') {
+            opt.classList.add('wrong-answer');
+        }
+    });
+    
+    if (result === 'correct') {
+        feedback.textContent = '✓ Correct! Great job!';
+        feedback.className = 'feedback correct';
+        quizScore++;
+    } else {
+        feedback.textContent = `✗ Incorrect. The correct answer is: ${question.options[question.correct]}`;
+        feedback.className = 'feedback incorrect';
+    }
+    
+    document.getElementById('next-quiz-btn').style.display = 'block';
+}
+
+function nextQuizQuestion() {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < quizQuestions.length) {
+        loadQuizQuestion();
+    } else {
+        // Quiz completed
+        const practiceCard = document.querySelector('#quiz-tab .practice-card');
+        practiceCard.innerHTML = `
+            <h3>Quiz Completed!</h3>
+            <div style="text-align: center; padding: 2rem;">
+                <p style="font-size: 1.5rem; margin-bottom: 1rem;">Your Score: ${quizScore}/${quizQuestions.length}</p>
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Great job! Keep practicing to improve!</p>
+                <button class="btn btn-primary" onclick="resetQuiz()">Try Again</button>
+            </div>
+        `;
+    }
+}
+
+function resetQuiz() {
+    currentQuestionIndex = 0;
+    quizScore = 0;
+    loadQuizQuestion();
+}
+
+// Flashcards
+const flashcards = [
+    { word: 'Guten Tag', language: 'German', translation: 'Good day / Hello' },
+    { word: 'Bonjour', language: 'French', translation: 'Good morning' },
+    { word: 'Hola', language: 'Spanish', translation: 'Hello' },
+    { word: 'Ciao', language: 'Italian', translation: 'Hello/Goodbye' },
+    { word: 'Konnichiwa', language: 'Japanese', translation: 'Hello' },
+    { word: 'Gracias', language: 'Spanish', translation: 'Thank you' },
+    { word: 'Merci', language: 'French', translation: 'Thank you' },
+    { word: 'Danke', language: 'German', translation: 'Thank you' }
+];
+
+let currentCardIndex = 0;
+
+function loadCard() {
+    const card = flashcards[currentCardIndex];
+    const flashcard = document.getElementById('flashcard');
+    flashcard.classList.remove('flipped');
+    
+    setTimeout(() => {
+        document.querySelector('.flashcard-word').textContent = card.word;
+        document.querySelector('.flashcard-hint').textContent = `(${card.language})`;
+        document.querySelector('.flashcard-translation').textContent = card.translation;
+    }, 300);
+}
+
+function flipCard() {
+    const flashcard = document.getElementById('flashcard');
+    flashcard.classList.toggle('flipped');
+}
+
+function nextCard() {
+    currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+    loadCard();
+}
+
+function previousCard() {
+    currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+    loadCard();
+}
+
+// Course actions
+function startLesson(level) {
+    alert(`Starting ${level} level course! This would navigate to the lesson content.`);
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    loadWord();
+    loadQuizQuestion();
+    loadCard();
+    
+    // Add enter key support for translation input
+    document.getElementById('translation-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            checkTranslation();
+        }
+    });
+});
+    </script>
+</body>
+</html>
+
